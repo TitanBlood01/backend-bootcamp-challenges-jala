@@ -1,0 +1,28 @@
+{
+  "name": "b2-01-grpc-practice-josecajala",
+  "version": "1.0.0",
+  "description": "[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/2cxwdBh_)",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc", 
+    "start-server": "node dist/server.js",
+    "start-client": "node dist/client.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github-jala:bootcamp-backend/b2-01-grpc-practice-JoseCaJala.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.13.4",
+    "@grpc/proto-loader": "^0.7.15",
+    "grpc-tools": "^1.13.0"
+  },
+  "devDependencies": {
+    "ts-proto": "^2.7.5",
+    "typescript": "^5.8.3"
+  }
+}

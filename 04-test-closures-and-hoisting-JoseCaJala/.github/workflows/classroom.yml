@@ -1,0 +1,60 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Cat racer 03
+      id: cat-racer-03
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Cat racer 03
+        setup-command: npm install
+        command: npm test -- 03.test.js
+        timeout: 10
+        max-score: 30
+    - name: Feed Kitten 02
+      id: feed-kitten-02
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Feed Kitten 02
+        setup-command: npm install
+        command: npm test -- 02.test.js
+        timeout: 10
+        max-score: 20
+    - name: Cat counter 01
+      id: cat-counter-01
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Cat counter 01
+        setup-command: npm install
+        command: npm test -- 01.test.js
+        timeout: 10
+        max-score: 20
+    - name: Put to Sleep 04
+      id: put-to-sleep-04
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Put to Sleep 04
+        setup-command: npm install
+        command: npm test -- 04.test.js
+        timeout: 10
+        max-score: 30
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CAT-RACER-03_RESULTS: "${{steps.cat-racer-03.outputs.result}}"
+        FEED-KITTEN-02_RESULTS: "${{steps.feed-kitten-02.outputs.result}}"
+        CAT-COUNTER-01_RESULTS: "${{steps.cat-counter-01.outputs.result}}"
+        PUT-TO-SLEEP-04_RESULTS: "${{steps.put-to-sleep-04.outputs.result}}"
+      with:
+        runners: cat-racer-03,feed-kitten-02,cat-counter-01,put-to-sleep-04
